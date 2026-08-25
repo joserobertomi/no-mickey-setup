@@ -22,24 +22,34 @@ Não existem dependências cíclicas. Os IDs são estáveis e devem ser usados p
 
 ## Sequência de entrega
 
+A dependência de `workshop-curriculum` em `agent-handoff-cli` não significa adiar a ambientação até o produto ficar pronto. O contrato do produto é definido primeiro; sua implementação já acontece como uma jornada learning-first, produzindo simultaneamente software útil e evidências pedagógicas.
+
 ```text
-agent-handoff-cli
+agent-handoff-cli: contrato/spec aprovado
         ↓
-workshop-curriculum
-        ↓
-onboarding-runner
-        ↓
-validação da experiência
-       ↙ ↘
+implementação learning-first: missões M0–M15
+        ├── produto CLI útil
+        └── evidências em tasks/practice-log.md
+                    ↓
+workshop-curriculum: formalizar a jornada validada
+                    ↓
+onboarding-runner: automatizar condução, dicas e checks
+                    ↓
+validação da experiência automatizada
+                   ↙ ↘
 typescript-curriculum   parallel-handoff-reconciliation
 ```
 
-A validação da experiência é um gate, não um módulo de software. Depois dela, a trilha TypeScript e a reconciliação paralela podem evoluir independentemente.
+A implementação learning-first é o modo de executar `agent-handoff-cli`, não um módulo adicional. A prática terminal começa em M0; o currículo formal reutilizável é extraído depois das dificuldades reais registradas.
+
+A validação da experiência automatizada é um gate, não um módulo de software. Depois dela, a trilha TypeScript e a reconciliação paralela podem evoluir independentemente.
 
 ## Gates por etapa
 
 ### `agent-handoff-cli`
 
+- possui contrato aprovado antes da implementação;
+- é construído pelas missões learning-first de `tasks/todo.md`;
 - resolve um handoff real pelo terminal;
 - persiste estado, eventos e snapshots auditáveis;
 - funciona com política explícita de escritor único;
@@ -47,6 +57,7 @@ A validação da experiência é um gate, não um módulo de software. Depois de
 
 ### `workshop-curriculum`
 
+- transforma as missões praticadas e o `practice-log.md` em currículo reutilizável;
 - decompõe a construção do produto em missões Python progressivas;
 - associa cada missão a ferramentas, atalhos e resultados observáveis;
 - pode ser concluído manualmente antes da existência do runner.
@@ -78,9 +89,12 @@ A validação da experiência é um gate, não um módulo de software. Depois de
 
 ## Limites da primeira entrega
 
-A primeira especificação cobre somente `agent-handoff-cli` com operação sequencial. Ficam para módulos posteriores:
+A primeira especificação cobre somente o produto `agent-handoff-cli` com operação sequencial, mas sua execução é obrigatoriamente learning-first. Ambientação, prática sem mouse e registro de fricções são requisitos transversais desde M0, não trabalho adiado.
 
-- currículo e instrutor do onboarding;
+Ficam para módulos posteriores:
+
+- transformar a experiência manual validada em currículo formal reutilizável;
+- instrutor automatizado do onboarding;
 - trilha TypeScript;
 - merge semântico entre branches;
 - treinador integrado ao trabalho cotidiano;
