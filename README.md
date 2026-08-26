@@ -41,6 +41,57 @@ A regra mais importante é manter **um único dono para cada responsabilidade**.
 6. [Perfil e stack inicial](docs/06-perfil-e-stack-inicial.md)
 7. [Decisões de arquitetura](docs/decisions/)
 
+## Roadmap de estudo da aplicação
+
+A primeira aplicação do projeto será o **`no-mickey-handoff`**, um CLI para registrar roadmap, fases, tarefas, bloqueios, histórico e snapshots de contexto. Ele não será construído primeiro para só depois virar material de estudo: sua própria implementação é a jornada de ambientação.
+
+A prática começa em M0 e segue uma progressão de autonomia:
+
+```text
+implementação direta → trabalho pareado → agent-first → repetição autônoma
+```
+
+Em todas as etapas, o fluxo de trabalho esperado é:
+
+```text
+Herdr → shell → Neovim/LazyVim → testes → lazygit/Git → handoff
+```
+
+| Etapa | Missões | Foco de produto | Foco de aprendizagem | Gate |
+|---|---|---|---|---|
+| Entrar no terminal | M0–M1 | revisar e versionar as decisões | Herdr, Neovim, busca e lazygit sem mouse | produzir o primeiro commit sem VS Code |
+| Primeiro código | M2–M4 | bootstrap Python, contrato CLI e `init` | uv, just, TDD, diagnostics e revisão de diff | entregar `init → roadmap.yaml → events.jsonl` |
+| Persistência e plano | M5–M7 | consistência, fases e tarefas contratuais | delegar no Herdr, revisar agentes e operar o roadmap | preencher um roadmap apenas pelo terminal |
+| Ciclo de trabalho | M8–M10 | transições, bloqueios e edição via `$EDITOR` | navegar entre módulos, corrigir testes e usar Neovim pelo CLI | executar teste → edição → diff → commit |
+| Handoff | M11–M13 | histórico, snapshots, status e próximos passos | encerrar, reabrir e recuperar contexto sem conversa anterior | retomar uma sessão pelo snapshot versionado |
+| Prova final | M14–M15 | hardening, E2E, build e documentação | revisão adversarial e fluxo completo sem assistência | concluir sem mouse, VS Code ou dicas obrigatórias |
+
+### Como executar cada missão
+
+1. Ler somente a missão atual em [`tasks/todo.md`](tasks/todo.md).
+2. Respeitar o papel indicado: implementar, trabalhar em par, delegar ou revisar.
+3. Escrever primeiro o teste falhando quando houver mudança de comportamento.
+4. Executar a verificação focada e revisar o diff pelo terminal.
+5. Registrar atritos, dicas e fallbacks em [`tasks/practice-log.md`](tasks/practice-log.md).
+6. Criar um commit atômico e passar pelo checkpoint antes de avançar.
+
+O agente não deve implementar automaticamente missões marcadas como diretas ou pareadas. Nas missões agent-first, o humano formula o contrato, acompanha o estado no Herdr, revisa o diff e executa os checks antes de integrar.
+
+### Critério de conclusão
+
+A jornada termina quando for possível abrir o workspace, localizar e editar código, executar testes, revisar mudanças, gerar um snapshot, criar um commit e retomar a sessão usando somente o terminal e sem dicas obrigatórias.
+
+### Fontes da jornada
+
+- [Intenção confirmada](docs/intent/terminal-onboarding.md): resultado, usuário, restrições e não objetivos.
+- [Mapa de capacidades](CAPABILITY-MAP.md): relação entre produto, currículo, runner e evoluções futuras.
+- [Especificação do CLI](SPEC-agent-handoff-cli.md): comportamento e critérios de aceitação do produto.
+- [Plano learning-first](tasks/plan.md): dependências, riscos, checkpoints e estratégia de aprendizagem.
+- [Missões executáveis](tasks/todo.md): tarefas M0–M15 com prática e verificação.
+- [Registro de prática](tasks/practice-log.md): evidências usadas para formar o futuro currículo reutilizável.
+
+A fundação documental está concluída; a implementação começa em M0. O currículo formal e o instrutor automatizado serão extraídos depois que a jornada manual produzir evidências reais.
+
 ## Estado atual
 
 | Componente | Papel | Estado |
